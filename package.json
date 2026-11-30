@@ -10,10 +10,11 @@
     "test": "vitest run",
     "snapshot:monsters": "node data/fetch-monsters.mts",
     "eval": "RUNESCALE_INJECTION_FIXTURE=1 tsx --env-file-if-exists=.env.local eval/run.ts",
+    "eval:smoke": "RUNESCALE_INJECTION_FIXTURE=1 tsx --env-file-if-exists=.env.local eval/run.ts --configs B1,A1,B2,A2,B3,A3 --runs 1 --queries Q01,S3",
     "eval:grade": "RUNESCALE_INJECTION_FIXTURE=1 tsx --env-file-if-exists=.env.local eval/regrade.ts"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.72",
+    "@ai-sdk/google": "^4.0.129",
     "@ai-sdk/openai-compatible": "^3.0.63",
     "@ai-sdk/react": "^4.0.131",
     "ai": "^7.0.128",

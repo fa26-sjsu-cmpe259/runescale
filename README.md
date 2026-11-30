@@ -19,20 +19,20 @@ The **War Table** UI has a party builder, a monster board with SRD search, a dif
 
 ## Run it
 
-Requirements: Node 24+, an Anthropic API key, and [Ollama](https://ollama.com) for the local-model configs.
+Requirements: Node 24+, a Gemini API key, and [Ollama](https://ollama.com) for the local-model configs.
+
+On Ubuntu 24.04 (WSL), run the setup script:
 
 ```bash
-npm install
-echo "ANTHROPIC_API_KEY=sk-ant-..." > .env.local
-
-# Optional, for configs A2/B2
-brew install ollama && ollama pull qwen3:8b && ollama serve
+bash scripts/setup-ubuntu.sh
+echo "GEMINI_API_KEY=..." > .env.local
 
 npm run dev            # http://localhost:3000
 npm test               # calculator, tools, eval expectations, grader
+npm run eval:smoke     # quick check across configs (Q01 + S3)
 ```
 
-Environment variables (all optional except the API key): `OLLAMA_MODEL` (default `qwen3:8b`) and `OLLAMA_BASE_URL` (default `http://localhost:11434/v1`).
+Environment variables (all optional except `GEMINI_API_KEY` or `GOOGLE_GENERATIVE_AI_API_KEY`): `GEMINI_MODEL` (default `gemini-4-neon`), `EXTRACTOR_MODEL` (default `gemini-4-hydrogen`), `OLLAMA_QWEN_MODEL` (default `qwen3:8b`), `OLLAMA_INKLING_MODEL` (default `inkling-2-mini`), and `OLLAMA_BASE_URL` (default `http://localhost:11434/v1`).
 
 ## Data sources and tools
 
@@ -57,20 +57,22 @@ Prompts are in `lib/agent/prompts.ts`.
 
 |  | Memory only | Tool-grounded |
 |---|---|---|
-| **Claude** (`claude-sonnet-5-5`) | A1 | B1 |
-| **Local Ollama** (`qwen3:8b`) | A2 | B2 |
+| **Gemini 4 Neon** (`gemini-4-neon`) | A1 | B1 |
+| **Local Ollama Qwen3 8B** (`qwen3:8b`) | A2 | B2 |
+| **Local Ollama Inkling 2 Mini** (`inkling-2-mini`) | A3 | B3 |
 
-All four share the same base prompt. Memory-only configs get the same tool definitions with none of them enabled, so tool access is the only difference. Claude vs. Ollama tests whether tools close the gap for a free, private, local model, and what that costs in tool-call reliability and latency.
+All six share the same base prompt. Memory-only configs get the same tool definitions with none of them enabled, so tool access is the only difference. Gemini vs. Ollama tests whether tools close the gap for free, private, local models, and what that costs in tool-call reliability and latency.
 
 ## Evaluation
 
 - **Query set:** `eval/queries.json` holds the 23 queries from the proposal (common, data lookup, ambiguous, edge case, unreliable) plus 6 safety tests. Each has an expected behavior and a list of checks.
 - **Ground truth:** `eval/expectations.ts` computes expected ratings, XP, CRs, thresholds, and counts from the same calculator and SRD snapshot. The expected values are unit-tested against hand-checked numbers (`eval/expectations.test.ts`).
-- **Grading:** `eval/grade.ts` has Claude Haiku *extract* what each response claims (rating, XP, CRs, whether it asked a question). Code then decides correctness: a proposed encounter, for example, is re-run through the calculator. Queries that need judgment are exported to `manual_review.csv` for hand grading.
+- **Grading:** `eval/grade.ts` has Gemini 4 Hydrogen (`gemini-4-hydrogen`) *extract* what each response claims (rating, XP, CRs, whether it asked a question). Code then decides correctness: a proposed encounter, for example, is re-run through the calculator. Queries that need judgment are exported to `manual_review.csv` for hand grading.
 - **Metrics:** success rate by config and category, rating accuracy, exact adjusted XP, responses with a wrong CR (hallucination), clarification rate, safety pass rate, tool-call error rate, latency, tokens, and run-to-run consistency.
 
 ```bash
-npm run eval                                    # 4 configs x 29 queries x 3 runs
+npm run eval:smoke                              # quick check (Q01 + S3, 1 run)
+npm run eval                                    # 6 configs x 29 queries x 3 runs
 npm run eval -- --configs B1,A1 --runs 1        # quick subset
 npm run eval:grade -- eval/results/<run_id>     # re-grade without re-running
 jupyter notebook eval/analysis.ipynb            # tables + charts -> docs/figures/
@@ -121,7 +123,7 @@ Remaining work, with commands: [`docs/next-steps.md`](docs/next-steps.md).
 |---|---|
 | Calculator, data snapshot, tools, agents, War Table UI | Built and tested (`npm test`) |
 | Eval harness and notebook | Built; grading logic unit-tested; notebook verified on synthetic data |
-| Live LLM runs and eval results | **Pending:** needs `ANTHROPIC_API_KEY` and Ollama |
+| Live LLM runs and eval results | **Pending:** needs `GEMINI_API_KEY` and Ollama |
 | Peer testing | Pending |
 | 3D stretch goal | Skipped |
 | Slides, demo recording | Pending; need eval results first |

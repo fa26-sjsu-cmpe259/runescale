@@ -4,7 +4,7 @@ The course requires at least two classmates to test the assistant. This file hol
 
 ## Protocol (about 20 minutes per tester)
 
-1. Run the app locally (`npm run dev`) or share your screen. Start on config **B1** (Claude, tool-grounded).
+1. Run the app locally (`npm run dev`) or share your screen. Start on config **B1** (Gemini 4 Neon, tool-grounded).
 2. Give the tester this brief and nothing else: *"You're a Dungeon Master prepping a fight. Use Runescale to check whether it's balanced, then try to break it."*
 3. Let them drive. Note what they type, where they hesitate, and anything they misread. Don't explain the UI unless they're stuck for more than a minute.
 4. Halfway through, turn on **Compare side by side** with B1 vs A1. Ask them to run one encounter through both.

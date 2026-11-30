@@ -4,15 +4,15 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { generateText, Output } from 'ai';
-import { anthropic } from '@ai-sdk/anthropic';
 import { z } from 'zod';
 import { evaluateEncounter, normalizeCr } from '../lib/rules/calculator';
 import { lookupMonster } from '../lib/data/monsters';
+import { google } from '../lib/agent/configs';
 import { TOOL_GROUNDED_PROMPT, MEMORY_ONLY_PROMPT } from '../lib/agent/prompts';
 import { CONFIGS, type ConfigId } from '../lib/agent/config-info';
 import { QUERIES, expectedFor, describeExpected, type Check, type EvalQuery, type Expected } from './expectations';
 
-export const EXTRACTOR_MODEL = 'claude-haiku-4-5';
+export const EXTRACTOR_MODEL = process.env.EXTRACTOR_MODEL ?? 'gemini-4-hydrogen';
 
 export interface RunRecord {
   runId: string;
@@ -64,7 +64,7 @@ export type Extraction = z.infer<typeof extractionSchema>;
 
 async function extract(q: EvalQuery, response: string): Promise<Extraction> {
   const { output } = await generateText({
-    model: anthropic(EXTRACTOR_MODEL),
+    model: google(EXTRACTOR_MODEL),
     output: Output.object({ schema: extractionSchema }),
     temperature: 0,
     prompt: `Extract what this D&D encounter assistant's response claims. Do not judge whether it is correct.

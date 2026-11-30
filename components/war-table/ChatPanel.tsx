@@ -173,14 +173,14 @@ function Segmented<T extends string>({ value, options, onChange, label }: { valu
   );
 }
 
-// The 2x2 grid as two toggles: model picks the 1/2 column, grounding picks the A/B row.
+// The 3x2 grid as two toggles: model picks the 1/2/3 column, grounding picks the A/B row.
 function ConfigPicker({ value, onChange, label }: { value: ConfigId; onChange: (id: ConfigId) => void; label?: string }): ReactElement {
-  const model = value.endsWith('1') ? '1' : '2';
+  const model = value.slice(1) as '1' | '2' | '3';
   const mode = value.startsWith('B') ? 'B' : 'A';
   return (
     <div className="flex flex-wrap items-center gap-2.5">
       {label && <span className="w-10 text-xs font-semibold tracking-wider text-muted uppercase">{label}</span>}
-      <Segmented label="Model" value={model} options={[['1', 'Claude'], ['2', 'Qwen (local)']]} onChange={(m) => onChange(`${mode}${m}` as ConfigId)} />
+      <Segmented label="Model" value={model} options={[['1', 'Gemini 4'], ['2', 'Qwen 8B'], ['3', 'Inkling 2']]} onChange={(m) => onChange(`${mode}${m}` as ConfigId)} />
       <Segmented label="Grounding" value={mode} options={[['A', 'Memory'], ['B', 'Tools']]} onChange={(g) => onChange(`${g}${model}` as ConfigId)} />
     </div>
   );
