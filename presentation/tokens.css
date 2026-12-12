@@ -1,0 +1,62 @@
+/* Gilded Dark, mapped from ../app/globals.css (@theme block). Display font matches the app (Cinzel). Body is Source Serif 4 because the app's Source Sans 3 has the single-story g. */
+
+@font-face { font-family: "Cinzel"; font-weight: 400; src: url("fonts/cinzel-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 600; src: url("fonts/cinzel-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: normal; src: url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: italic; src: url("fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-style: normal; src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 700; font-style: normal; src: url("fonts/source-serif-4-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 700; src: url("fonts/cinzel-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* Project tokens (same names and values as the app) */
+  --color-void: #0d0b09;
+  --color-surface: #18140f;
+  --color-row: #1d1914;
+  --color-inset: #110f0c;
+  --color-line: #3a3127;
+  --color-chip: #241f19;
+  --color-gold: #d4ae6a;
+  --color-gold-soft: #3a2f1f;
+  --color-gold-ink: #e9cf9b;
+  --color-on-gold: #1a1308;
+  --color-ink: #efe6d6;
+  --color-muted: #a89a84;
+
+  --color-tier-trivial: #8f8574;
+  --color-tier-easy: #6fc79d;
+  --color-tier-medium: #e5c55e;
+  --color-tier-hard: #f0934a;
+  --color-tier-deadly: #ee5a3c;
+
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+
+  /* reveal.js mapping. base.css applies these; no stock theme is loaded. */
+  --r-code-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r-background-color: var(--color-void);
+  --r-main-font: var(--font-body);
+  --r-main-font-size: 40px;
+  --r-main-color: var(--color-ink);
+  --r-block-margin: 18px;
+  --r-heading-margin: 0 0 24px 0;
+  --r-heading-font: var(--font-display);
+  --r-heading-color: var(--color-ink);
+  --r-heading-line-height: 1.15;
+  --r-heading-letter-spacing: 0.03em;
+  --r-heading-text-transform: none;
+  --r-heading-text-shadow: none;
+  --r-heading-font-weight: 600;
+  --r-heading1-size: 4.6em;
+  --r-heading2-size: 1.7em;
+  --r-heading3-size: 1.15em;
+  --r-heading4-size: 0.8em;
+  --r-heading1-text-shadow: none;
+  --r-link-color: var(--color-gold);
+  --r-link-color-dark: var(--color-gold-ink);
+  --r-link-color-hover: var(--color-gold-ink);
+  --r-selection-background-color: var(--color-gold);
+  --r-selection-color: var(--color-on-gold);
+  --r-overlay-element-bg-color: 13, 11, 9;
+  --r-overlay-element-fg-color: 239, 230, 214;
+}

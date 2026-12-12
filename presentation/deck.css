@@ -1,0 +1,587 @@
+/* Layout and static effects for Runescale deck.
+   Direction: Split Comparator (no slider handle) + Dark Terminal Inset.
+   Colors and fonts come strictly from tokens.css. */
+
+.reveal-viewport {
+  background: var(--color-void);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides > section {
+  width: 100% !important;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---------- Core full-height split layout (21st.dev split meridian, static) ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.split.s-42 { grid-template-columns: 42% 58%; }
+.split.s-46 { grid-template-columns: 46% 54%; }
+.split.s-38 { grid-template-columns: 38% 62%; }
+.split.s-34 { grid-template-columns: 34% 66%; }
+.split.s-30 { grid-template-columns: 30% 70%; }
+
+.pane-left {
+  background:
+    radial-gradient(900px 600px at 12% -8%, #261d14 0%, transparent 62%),
+    var(--color-void);
+  padding: 88px 76px 88px 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.pane-left.title-pane {
+  justify-content: space-between;
+  padding-bottom: 72px;
+}
+
+.pane-right {
+  background: var(--color-surface);
+  border-left: 2px solid var(--color-gold);
+  padding: 84px 88px 108px 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.pane-right.top-align {
+  justify-content: space-between;
+}
+
+/* ---------- Typography helpers ---------- */
+.reveal h1 {
+  font-size: 2.9em;
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  margin: 0 0 28px 0;
+}
+
+.reveal h2 {
+  font-size: 1.38em;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  margin: 0 0 28px 0;
+}
+
+.reveal h3 {
+  font-size: 0.85em;
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  color: var(--color-gold-ink);
+  margin: 0 0 14px 0;
+}
+
+.lead {
+  font-size: 0.92em;
+  line-height: 1.42;
+  color: var(--color-ink);
+  margin: 0;
+  max-width: 28ch;
+}
+
+.body-copy {
+  font-size: 0.78em;
+  line-height: 1.48;
+  color: var(--color-ink);
+  margin: 0 0 20px 0;
+}
+
+.muted {
+  color: var(--color-muted);
+  font-size: 0.68em;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.gold-text { color: var(--color-gold-ink); }
+.deadly-text { color: var(--color-tier-deadly); }
+.easy-text { color: var(--color-tier-easy); }
+
+.foot-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--color-line);
+  padding-top: 24px;
+  font-size: 0.68em;
+  color: var(--color-muted);
+}
+
+/* ---------- Ruled list (left border accent, no nested cards) ---------- */
+.reveal ul.ruled {
+  margin: 10px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.reveal ul.ruled li {
+  padding-left: 24px;
+  border-left: 3px solid var(--color-line);
+  font-size: 0.74em;
+  line-height: 1.42;
+  color: var(--color-ink);
+}
+
+.pane-right ul.ruled li {
+  border-left-color: var(--color-gold);
+}
+
+.reveal ol.steps {
+  margin: 12px 0 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.reveal ol.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 0.76em;
+  line-height: 1.4;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #2b241c;
+}
+
+.reveal ol.steps li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.reveal ol.steps li::before {
+  content: counter(step);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35em;
+  color: var(--color-gold);
+}
+
+/* ---------- Title slide: 270-degree circular arc Difficulty Meter ---------- */
+.gauge-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  background: radial-gradient(560px 420px at 50% 56%, rgb(238 90 60 / 0.16), transparent 68%);
+}
+
+.gauge-caption {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.74em;
+  color: var(--color-ink);
+  margin: 24px 0 10px;
+}
+
+.gauge-sub {
+  font-size: 0.68em;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* ---------- Horizontal DMG threshold meter (Slide 2) ---------- */
+.meter-block {
+  width: 100%;
+}
+
+.meter-bar {
+  display: flex;
+  height: 78px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-inset);
+  border: 1px solid var(--color-line);
+}
+
+.meter-bar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.44em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-on-gold);
+  border-right: 3px solid var(--color-void);
+}
+
+.meter-bar span:last-child { border-right: none; }
+.meter-bar .t0 { background: var(--color-tier-trivial); }
+.meter-bar .t1 { background: var(--color-tier-easy); }
+.meter-bar .t2 { background: var(--color-tier-medium); }
+.meter-bar .t3 { background: var(--color-tier-hard); }
+.meter-bar .t4 { background: var(--color-tier-deadly); color: #190a06; }
+
+.meter-ticks {
+  position: relative;
+  height: 82px;
+  margin-top: 12px;
+}
+
+.meter-ticks i {
+  position: absolute;
+  top: 0;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.56em;
+  color: var(--color-ink);
+  border-left: 2px solid var(--color-gold);
+  padding: 6px 0 0 10px;
+  line-height: 1.25;
+}
+
+.meter-ticks i.end {
+  left: auto;
+  right: 0;
+  border-left: none;
+  border-right: 2px solid var(--color-tier-deadly);
+  padding: 6px 10px 0 0;
+  text-align: right;
+  color: var(--color-tier-deadly);
+}
+
+/* ---------- Dark Terminal Inset (from Direction C / Magic UI Terminal) ---------- */
+.terminal {
+  background: var(--color-inset);
+  border: 1px solid #352b20;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.52);
+  width: 100%;
+}
+
+.terminal-bar {
+  background: #1b1712;
+  padding: 16px 22px;
+  border-bottom: 1px solid #2e261d;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.terminal-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.terminal-title {
+  margin-left: 12px;
+  font-family: var(--font-display);
+  font-size: 0.48em;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.reveal .terminal pre {
+  width: 100%;
+  margin: 0;
+  padding: 28px 32px;
+  box-sizing: border-box;
+  font-family: var(--r-code-font);
+  font-size: 0.52em;
+  line-height: 1.68;
+  color: var(--color-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.t-dim { color: var(--color-muted); }
+.t-cmd { color: var(--color-gold-ink); }
+.t-ok { color: var(--color-tier-easy); }
+.t-warn { color: var(--color-tier-hard); }
+.t-dead { color: var(--color-tier-deadly); font-weight: 700; }
+
+/* ---------- Comparison & Ledger Tables (21st.dev Feature Comparison Matrix) ---------- */
+.reveal table.matrix {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.68em;
+}
+
+.reveal table.matrix th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78em;
+  letter-spacing: 0.08em;
+  color: var(--color-gold-ink);
+  border-bottom: 2px solid var(--color-gold);
+  padding: 16px 18px;
+  text-align: left;
+}
+
+.reveal table.matrix td {
+  padding: 20px 18px;
+  border-bottom: 1px solid #2b241c;
+  vertical-align: top;
+  line-height: 1.38;
+}
+
+.reveal table.matrix tr:last-child td {
+  border-bottom: none;
+}
+
+.reveal table.matrix td.dim-cell {
+  color: var(--color-muted);
+}
+
+.reveal table.matrix .hi-col {
+  background: rgb(212 174 106 / 0.09);
+}
+
+.cfg-code {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25em;
+  color: var(--color-gold-ink);
+  margin-bottom: 4px;
+}
+
+.sub-val {
+  display: block;
+  font-size: 0.84em;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.cfg-role {
+  display: block;
+  color: var(--color-ink);
+  font-size: 0.88em;
+  margin-top: 4px;
+}
+
+.cfg-note {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.78em;
+  margin-top: 4px;
+}
+
+/* Compact 6-row table for Q&A safety matrix */
+.reveal table.matrix.compact {
+  font-size: 0.6em;
+}
+.reveal table.matrix.compact th { padding: 12px 14px; }
+.reveal table.matrix.compact td { padding: 14px 14px; }
+
+/* ---------- Labeled Placeholders ---------- */
+.placeholder {
+  position: relative;
+  border: 2px dashed var(--color-gold);
+  border-radius: 8px;
+  background: var(--color-inset);
+  padding: 46px 40px 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.placeholder.tall {
+  min-height: 540px;
+}
+
+.placeholder.short {
+  min-height: 230px;
+  margin-top: 32px;
+  padding: 32px 32px 26px;
+}
+
+.placeholder-tag {
+  position: absolute;
+  top: -16px;
+  left: 28px;
+  background: var(--color-gold);
+  color: var(--color-on-gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.44em;
+  letter-spacing: 0.14em;
+  padding: 5px 14px;
+  border-radius: 3px;
+}
+
+.placeholder-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.78em;
+  color: var(--color-gold-ink);
+  margin: 0 0 12px 0;
+}
+
+.placeholder-desc {
+  font-size: 0.64em;
+  color: var(--color-muted);
+  margin: 0;
+  max-width: 44ch;
+  line-height: 1.45;
+}
+
+/* Mini tool card echo under War Table placeholder */
+.tool-card-preview {
+  margin-top: 26px;
+  width: 100%;
+  background: var(--color-inset);
+  border: 1px solid #352b20;
+  border-left: 4px solid var(--color-tier-easy);
+  padding: 18px 24px;
+  font-size: 0.64em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.tool-card-preview strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.tool-card-preview span {
+  color: var(--color-tier-easy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88em;
+}
+
+/* ---------- Benchmark category bars (Slide 5) ---------- */
+.cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.cat-row {
+  display: grid;
+  grid-template-columns: 270px 1fr 56px;
+  gap: 22px;
+  align-items: center;
+}
+
+.cat-label strong {
+  display: block;
+  font-size: 0.68em;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+.cat-label span {
+  display: block;
+  font-size: 0.54em;
+  color: var(--color-muted);
+  margin-top: 3px;
+}
+
+.cat-track {
+  height: 16px;
+  background: var(--color-inset);
+  border: 1px solid #2b241c;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cat-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-gold);
+}
+
+.cat-fill.safety {
+  background: var(--color-tier-deadly);
+}
+
+.cat-fill.edge {
+  background: var(--color-tier-hard);
+}
+
+.cat-count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84em;
+  color: var(--color-gold-ink);
+  text-align: right;
+}
+
+.shot-frame {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  background: var(--color-void);
+}
+
+.reveal .shot-frame img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.fig-frame {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  background: #fcfcfb;
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+.reveal .fig-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 760px;
+  object-fit: contain;
+  margin: 0;
+}
+
+@media print {
+  .reveal .slides section,
+  .reveal .pdf-page > section,
+  .reveal .pdf-page .split {
+    height: 100% !important;
+    min-height: 1080px !important;
+  }
+}
+
