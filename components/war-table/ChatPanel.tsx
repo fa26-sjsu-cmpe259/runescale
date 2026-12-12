@@ -180,7 +180,7 @@ function ConfigPicker({ value, onChange, label }: { value: ConfigId; onChange: (
   return (
     <div className="flex flex-wrap items-center gap-2.5">
       {label && <span className="w-10 text-xs font-semibold tracking-wider text-muted uppercase">{label}</span>}
-      <Segmented label="Model" value={model} options={[['1', 'Claude'], ['2', 'Qwen (local)']]} onChange={(m) => onChange(`${mode}${m}` as ConfigId)} />
+      <Segmented label="Model" value={model} options={[['1', 'Gemini'], ['2', 'Qwen (local)']]} onChange={(m) => onChange(`${mode}${m}` as ConfigId)} />
       <Segmented label="Grounding" value={mode} options={[['A', 'Memory'], ['B', 'Tools']]} onChange={(g) => onChange(`${g}${model}` as ConfigId)} />
     </div>
   );

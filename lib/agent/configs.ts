@@ -1,11 +1,11 @@
 import { ToolLoopAgent, type InferAgentUIMessage, type LanguageModel } from 'ai';
-import { anthropic } from '@ai-sdk/anthropic';
+import { google } from '@ai-sdk/google';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { runescaleTools, type RunescaleTools } from '../tools';
 import { MEMORY_ONLY_PROMPT, TOOL_GROUNDED_PROMPT } from './prompts';
 import { CONFIGS, type ConfigId, type ConfigInfo } from './config-info';
 
-export const CLAUDE_MODEL = 'claude-sonnet-5-5';
+export const GEMINI_MODEL = process.env.GEMINI_MODEL ?? 'gemini-3.5-flash-lite';
 export const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? 'qwen3:8b';
 
 // Ollama serves an OpenAI-compatible API, which avoids depending on a community provider package.
@@ -15,7 +15,7 @@ const ollama = createOpenAICompatible({
 });
 
 function modelFor(provider: ConfigInfo['provider']): LanguageModel {
-  return provider === 'claude' ? anthropic(CLAUDE_MODEL) : ollama(OLLAMA_MODEL);
+  return provider === 'gemini' ? google(GEMINI_MODEL) : ollama(OLLAMA_MODEL);
 }
 
 export interface Board {

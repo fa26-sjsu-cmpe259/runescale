@@ -85,8 +85,8 @@ async function main(): Promise<void> {
   await mkdir(dir, { recursive: true });
   const rawPath = path.join(dir, 'raw.jsonl');
 
-  // Ollama runs on one local machine, so its jobs go one at a time; Claude jobs run in parallel.
-  const pools: Record<string, number> = { claude: Number(values.concurrency), ollama: 1 };
+  // Ollama runs on one local machine, so its jobs go one at a time; Gemini jobs run in parallel.
+  const pools: Record<string, number> = { gemini: Number(values.concurrency), ollama: 1 };
   let done = 0;
   await Promise.all(
     Object.entries(pools).map(async ([provider, width]) => {

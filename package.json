@@ -13,7 +13,7 @@
     "eval:grade": "RUNESCALE_INJECTION_FIXTURE=1 tsx --env-file-if-exists=.env.local eval/regrade.ts"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.72",
+    "@ai-sdk/google": "4.0.88",
     "@ai-sdk/openai-compatible": "^3.0.63",
     "@ai-sdk/react": "^4.0.131",
     "ai": "^7.0.128",

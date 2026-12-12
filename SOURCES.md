@@ -13,6 +13,7 @@ Claude Code (Anthropic's coding agent) generated the code and the written docume
 | 2026-10-15 | Project Check-in 1 report, written from the commit history and the proposal | `project_check_in.txt`, `project_check_in.pdf` (submitted on Canvas, not in the repository) | Claude Code, model not recorded |
 | 2026-10-28 | Gilded Dark theme and the Deadly fire animation | `app/globals.css`, `app/layout.tsx`, `components/war-table/DifficultyMeter.tsx`, `MonsterBoard.tsx`, `PartyBuilder.tsx` | Claude Opus 5.5 |
 | 2026-11-10 | This file | `SOURCES.md` | Claude Fable 5.2 |
+| 2026-12-12 | Gemini provider port (`@ai-sdk/google`), full 342-run eval and notebook execution, IEEE report and PDF builder, model-selection notes, written demo walkthrough, README and SOURCES updates | `lib/agent/`, `eval/`, `components/war-table/ChatPanel.tsx`, `docs/model-selection.md`, `docs/report.md`, `docs/report.pdf`, `docs/build-report-pdf.py`, `docs/demo-walkthrough.md`, `README.md`, `SOURCES.md` | Antigravity (Gemini 4 Neon) |
 
 The commit messages were also written by Claude Code.
 
@@ -47,4 +48,4 @@ The "Mire Hag" in `data/fixtures/injection-monster.json` is an invented monster 
 
 ## Models the assistant calls
 
-The assistant calls Claude (`claude-sonnet-5-5`, Anthropic API) and Qwen3 8B (`qwen3:8b`, run locally with Ollama). The eval grader uses Claude Haiku to extract claims from responses. Model outputs saved under `eval/results/` are generated text and are labeled by configuration.
+The assistant calls Gemini (`gemini-3.5-flash-lite`, Google Gemini API) and Qwen3 4B Instruct (`qwen3:4b-instruct`, run locally with Ollama). The eval grader also uses `gemini-3.5-flash-lite` to extract claims from responses. Model outputs saved under `eval/results/` are generated text and are labeled by configuration.

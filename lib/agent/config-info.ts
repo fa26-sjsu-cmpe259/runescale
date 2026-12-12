@@ -5,13 +5,13 @@ export type ConfigId = (typeof CONFIG_IDS)[number];
 
 export interface ConfigInfo {
   label: string;
-  provider: 'claude' | 'ollama';
+  provider: 'gemini' | 'ollama';
   grounded: boolean;
 }
 
 export const CONFIGS: Record<ConfigId, ConfigInfo> = {
-  A1: { label: 'Claude, memory only', provider: 'claude', grounded: false },
-  B1: { label: 'Claude, tool-grounded', provider: 'claude', grounded: true },
+  A1: { label: 'Gemini, memory only', provider: 'gemini', grounded: false },
+  B1: { label: 'Gemini, tool-grounded', provider: 'gemini', grounded: true },
   A2: { label: 'Ollama, memory only', provider: 'ollama', grounded: false },
   B2: { label: 'Ollama, tool-grounded', provider: 'ollama', grounded: true },
 };

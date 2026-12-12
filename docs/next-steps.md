@@ -4,14 +4,14 @@ What's left before the project is complete, in order. Status as of 2026-10-05.
 
 ## 1. Live setup (blocks everything else)
 
-- [ ] Add the Anthropic key: `echo "ANTHROPIC_API_KEY=sk-ant-..." > .env.local`
-- [ ] Install Ollama and pull the local model: `brew install ollama && ollama pull qwen3:8b && ollama serve`
+- [ ] Add the Gemini key: `echo "GOOGLE_GENERATIVE_AI_API_KEY=..." > .env.local`
+- [ ] Pull the local model and make sure Ollama is running: `ollama pull qwen3:8b` (or set `OLLAMA_MODEL=qwen3:4b-instruct` in `.env.local`)
 - [ ] Smoke test in the UI (`npm run dev`): ask query 1 on **B1**, then on **A1**. Query 1 is "I have a party of four level 5 characters. Is a single adult black dragon a fair fight?" B1 should show tool cards and answer Deadly, 11,500 adjusted XP.
 
 These paths have never run, so expect small fixes:
 
 - Tool cards and the Apply / Put on board buttons in the chat.
-- Grading a successful response end to end (the Haiku extraction in `eval/grade.ts`).
+- Grading a successful response end to end (the `gemini-3.5-flash-lite` extraction in `eval/grade.ts`).
 - Ollama tool calling through the OpenAI-compatible endpoint (configs A2/B2).
 
 ## 2. Evaluation
